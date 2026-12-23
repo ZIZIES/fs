@@ -2,6 +2,8 @@
 
 arcade air combat in c++20 + raylib. f-15ex, f-22, su-57, guns, missiles, waves of bandits. all meshes, terrain, shaders and sounds are generated in code, the only asset is the hud font.
 
+![f-15ex in a dogfight](docs/combat.jpg)
+
     make run     # builds the vendored raylib + the game, then plays it
 
 needs a c/c++ compiler, make, opengl 3.3 and the x11 dev headers. nothing gets installed.
@@ -21,13 +23,32 @@ needs a c/c++ compiler, make, opengl 3.3 and the x11 dev headers. nothing gets i
 | H | show / hide the controls panel |
 | V, T, M, F11, ESC | cockpit view, mouse aim on/off, music, fullscreen, pause |
 
+![locked on](docs/lock.jpg)
+
 gamepad: left stick fly, RT burner, LT brake, A gun, B missile, Y salvo, X flares, LB/RB rudder, L3 view, R3 look at target.
 
 ## jets
 
-- f-15ex: fastest, most hp, 4 missiles ready at once, 8-target salvo, turns the worst
-- f-22: takes bandits 2.4x longer to lock you
-- su-57: best turn, keeps pitch authority at low speed
+### f-15ex eagle ii
+
+fastest, most hp, 4 missiles ready at once, 8-target salvo, turns the worst.
+
+![f-15ex over the city](docs/f15ex.jpg)
+![f-15ex on burner](docs/f15ex_rear.jpg)
+
+### f-22a raptor
+
+stealthy, bandits take 2.4x longer to lock you.
+
+![f-22 over the city](docs/f22.jpg)
+![f-22 on burner](docs/f22_rear.jpg)
+
+### su-57 felon
+
+best turn, keeps pitch authority at low speed.
+
+![su-57 over the city](docs/su57.jpg)
+![su-57 on burner](docs/su57_rear.jpg)
 
 numbers are in the `STATS` table at the top of `src/sim.cpp`.
 
@@ -39,6 +60,6 @@ numbers are in the `STATS` table at the top of `src/sim.cpp`.
 - `jet.cpp` draws an airframe, `jet_*.cpp` build them, `mb.h` is the mesh builder
 - `fx.cpp` particles/trails/flames, `hud.cpp` 2d, `audio.cpp` synth, `main.cpp` loop/input/camera
 
-headless checks (hidden window, writes pngs): `./fs --smoke dir jet secs` runs the real loop with a bot (`FS_BOT=guns` or `crash` for special ones), `./fs --demo dir jet secs gap view` lets the ai fly, `make view_f22 && build/view_f22 out.png` renders one jet.
+headless checks (hidden window, writes pngs): `./fs --smoke dir jet secs` runs the real loop with a bot (`FS_BOT=guns` or `crash` for special ones), `./fs --demo dir jet secs gap view` lets the ai fly, `make view_f22 && build/view_f22 out.png` renders one jet. `./fs --photo out.png jet az el dist bank burner x y z` takes the pics above.
 
 hud font: jetbrains mono (nerd font build), SIL OFL 1.1. raylib: zlib license, in `third_party/raylib`.
